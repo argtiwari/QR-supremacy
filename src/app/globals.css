@@ -1,26 +1,63 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background-start: #0a0a0a;
+  --background-end: #1a1a1a;
+  --foreground: #ededed;
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(
+      to bottom right,
+      var(--background-start),
+      var(--background-end)
+    );
+  min-height: 100vh;
+  overscroll-behavior-y: none; 
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  /* Glass Panel - Pure CSS Version */
+  .glass-panel {
+    /* @apply backdrop-blur-md shadow-xl; <-- Ye line hatakar neeche wala CSS lagaya hai */
+    
+    /* Blur Effect */
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    
+    /* Shadow */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    
+    /* Border & Background */
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  /* Glass Button - Pure CSS Version */
+  .glass-button {
+    /* Base Styles */
+    color: white;
+    font-weight: 600;
+    
+    /* Blur & Transition */
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    transition: all 0.3s ease-in-out;
+    
+    /* Background */
+    background-color: rgba(37, 99, 235, 0.8); /* Blue color */
+  }
+  
+  .glass-button:active {
+    transform: scale(0.95);
+  }
+
+  .glass-button:hover {
+     background-color: rgba(59, 130, 246, 0.9);
+  }
 }
